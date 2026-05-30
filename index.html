@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Hosted SaaS Compliance Research Hub</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <i class="fas fa-shield-halved"></i>
+        <span>Selfsim Hub</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#shortlist" class="active">Pillars</a>
+        <a href="#buckets">Buckets</a>
+        <a href="#directory">Directory</a>
+        <a href="#recommendations">Recommendations</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Self-Hosted SaaS & Compliance</h1>
+      <p>A data-sovereign reference architecture and compliance evaluation catalog designed for operators and agencies. Swap expensive managed subscriptions with secure, audited, self-hosted alternatives.</p>
+      
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-val" id="stat-total">0</div>
+          <div class="stat-lbl">Evaluated Tools</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="stat-selfhosted" style="color: var(--accent-teal);">0</div>
+          <div class="stat-lbl">True Self-Hosted</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="stat-opencore" style="color: var(--accent-purple);">0</div>
+          <div class="stat-lbl">Open-Core Paywalls</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Core Compliance Pillars -->
+  <section id="shortlist">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Core Compliance Shortlist</h2>
+        <p class="section-desc">Establish your infrastructure control plane and core security/identity baseline first before deploying downstream business applications.</p>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="roadmap-card">
+          <div class="roadmap-num">01</div>
+          <div class="roadmap-badge"><i class="fas fa-server"></i> Infrastructure</div>
+          <h3>Coolify</h3>
+          <p><strong>Control Plane:</strong> The deployment engine. Ensures 100% data residency and secure container orchestration on your own bare-metal or cloud servers.</p>
+        </div>
+
+        <div class="roadmap-card">
+          <div class="roadmap-num">02</div>
+          <div class="roadmap-badge"><i class="fas fa-fingerprint"></i> IAM</div>
+          <h3>Keycloak</h3>
+          <p><strong>Identity Baseline:</strong> Must be deployed first to centralize SSO, OIDC, SAML 2.0, and MFA. Eliminates fragmented local user accounts.</p>
+        </div>
+
+        <div class="roadmap-card">
+          <div class="roadmap-num">03</div>
+          <div class="roadmap-badge"><i class="fas fa-folder-open"></i> Storage</div>
+          <h3>Nextcloud</h3>
+          <p><strong>File Residency:</strong> Replaces Google Drive/Dropbox. Satisfies rigorous GDPR/HIPAA file storage residency demands out-of-the-box.</p>
+        </div>
+
+        <div class="roadmap-card">
+          <div class="roadmap-num">04</div>
+          <div class="roadmap-badge"><i class="fas fa-database"></i> Database</div>
+          <h3>Supabase</h3>
+          <p><strong>BaaS Framework:</strong> Powers tenant isolation mathematically via PostgreSQL Row-Level Security (RLS)—the gold standard for SOC 2 audits.</p>
+        </div>
+
+        <div class="roadmap-card">
+          <div class="roadmap-num">05</div>
+          <div class="roadmap-badge"><i class="fas fa-key"></i> Credentials</div>
+          <h3>Bitwarden</h3>
+          <p><strong>Zero Knowledge:</strong> Secures administration credentials and client secrets with zero-knowledge, client-side cryptographic encryption.</p>
+        </div>
+
+        <div class="roadmap-card">
+          <div class="roadmap-num">06</div>
+          <div class="roadmap-badge"><i class="fas fa-robot"></i> Private AI</div>
+          <h3>LiteLLM + WebUI</h3>
+          <p><strong>Inference Proxy:</strong> Secures prompt routers and chat frontends, blocking leaks of internal team prompts and IP to consumer servers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Three Buckets -->
+  <section id="buckets" style="background-color: rgba(255,255,255,0.01);">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">The Three Operational Buckets</h2>
+        <p class="section-desc">Not all self-hosted software is built equal. We separate tools based on how they deliver essential enterprise-grade security and directory controls.</p>
+      </div>
+
+      <div class="buckets-grid">
+        <div class="bucket-box" id="box-true-self-hosted">
+          <div class="bucket-header">
+            <div class="bucket-icon"><i class="fas fa-unlock-keyhole"></i></div>
+            <h3>True Self-Hosted</h3>
+          </div>
+          <p>Fully functional open-source tools with zero paywalls. Essential controls (like SAML SSO, granular RBAC, and system audit logs) are 100% free.</p>
+          <button class="bucket-btn" onclick="selectBucketFilter('true-self-hosted')">Filter Directory</button>
+        </div>
+
+        <div class="bucket-box" id="box-open-core">
+          <div class="bucket-header">
+            <div class="bucket-icon"><i class="fas fa-lock"></i></div>
+            <h3>Open-Core Paywalls</h3>
+          </div>
+          <p>Fully functional core application can be self-hosted, but advanced security features (SAML, SCIM, and detailed audit trails) are paywalled behind commercial tiers.</p>
+          <button class="bucket-btn" onclick="selectBucketFilter('open-core')">Filter Directory</button>
+        </div>
+
+        <div class="bucket-box" id="box-managed-hybrid">
+          <div class="bucket-header">
+            <div class="bucket-icon"><i class="fas fa-cloud-sun"></i></div>
+            <h3>Managed / Hybrid</h3>
+          </div>
+          <p>Relies on external cloud APIs, cloud control portals, or managed components. Cannot be fully self-hosted inside private or air-gapped networks.</p>
+          <button class="bucket-btn" onclick="selectBucketFilter('managed-hybrid')">Filter Directory</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Compliance Directory -->
+  <section id="directory">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Compliance Candidate Directory</h2>
+        <p class="section-desc">Search, filter, and audit our complete catalog of 20 self-hosted alternatives with direct compliance control mapping.</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="directory-controls">
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" id="search" class="search-input" placeholder="Search by name, category, or description...">
+        </div>
+        <div class="filter-group">
+          <select id="filter-bucket" class="filter-select">
+            <option value="all">All Buckets</option>
+            <option value="true-self-hosted">True Self-Hosted</option>
+            <option value="open-core">Open-Core Paywalls</option>
+            <option value="managed-hybrid">Managed / Hybrid</option>
+          </select>
+          <select id="filter-category" class="filter-select">
+            <option value="all">All Categories</option>
+          </select>
+          
+          <!-- View Toggles -->
+          <div style="display: flex; gap: 0.5rem; background: var(--bg-primary); padding: 0.25rem; border-radius: 12px; border: 1px solid var(--border-dim);">
+            <button id="view-table-btn" class="bucket-btn active" style="padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.85rem; width: auto;"><i class="fas fa-table"></i> Matrix</button>
+            <button id="view-grid-btn" class="bucket-btn" style="padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.85rem; width: auto;"><i class="fas fa-th-large"></i> Grid</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table View -->
+      <div id="matrix-view" class="matrix-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Candidate Name & Category</th>
+              <th>SSO / SAML Controls</th>
+              <th>RBAC Isolation</th>
+              <th>Audit Log Level</th>
+              <th>Data Residency & Retention</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Grid View -->
+      <div id="grid-view" class="directory-grid" style="display: none;">
+        <div id="grid-body" style="display: contents;">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Actionable Recommendations -->
+  <section id="recommendations" style="background-color: rgba(255,255,255,0.01);">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Compliance Recommendations</h2>
+        <p class="section-desc">Critical operational strategies for administrators and compliance officers hosting private stacks.</p>
+      </div>
+
+      <div class="recommendations-grid">
+        <div class="rec-card">
+          <div class="rec-icon"><i class="fas fa-bridge"></i></div>
+          <h3>Implement Identity Bridging</h3>
+          <p>Where OIDC/SAML is locked behind an open-core community paywall, leverage <strong>Keycloak</strong> as a reverse-proxy authentication bridge (e.g. using OAuth2 Proxy) to secure applications behind a single sign-on wall without purchasing premium licenses.</p>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-icon"><i class="fas fa-file-invoice"></i></div>
+          <h3>Aggregated Audit Logs</h3>
+          <p>Self-hosted container tools store log output locally. Operators must configure Docker log drivers to forward stdout/stderr to a centralized, tamper-evident repository (like Grafana Loki or Elasticsearch) to fulfill long-term HIPAA (6 years) and SOC 2 requirements.</p>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-icon"><i class="fas fa-lock"></i></div>
+          <h3>Storage Volume Encryption</h3>
+          <p>Most database and app containers do not encrypt data at-rest by default. Ensure hardware or volume-level at-rest encryption (such as LUKS, dm-crypt, or cloud provider KMS blocks) is enabled on all host volumes before deploying sensitive records.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sleek Modal Overlay for Tool Details -->
+  <div id="detail-modal" class="modal">
+    <div class="modal-content">
+      <button id="close-modal" class="close-modal"><i class="fas fa-times"></i></button>
+      
+      <div class="modal-header">
+        <h2 id="modal-title">Tool Name</h2>
+        <span id="modal-category" class="card-category">Category</span>
+        <span id="modal-rating" class="rating-badge" style="float: right;">Rating</span>
+      </div>
+      
+      <div class="modal-grid">
+        <div class="modal-info-item">
+          <h4>Classification Type</h4>
+          <p id="modal-type">Type</p>
+        </div>
+        <div class="modal-info-item">
+          <h4>License Architecture</h4>
+          <p id="modal-license">License</p>
+        </div>
+        <div class="modal-info-item" style="grid-column: 1 / -1;">
+          <h4>Deployment Infrastructure</h4>
+          <p id="modal-deploy">Deployment Path</p>
+        </div>
+        <div class="modal-info-item" style="grid-column: 1 / -1;">
+          <h4>What It Is</h4>
+          <p id="modal-desc">Description</p>
+        </div>
+      </div>
+
+      <div class="modal-header" style="margin-top: 2rem; padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+        <h3>Detailed Compliance Controls Mapping</h3>
+      </div>
+      
+      <div class="modal-grid">
+        <div class="modal-info-item">
+          <h4>SSO / Directory SAML</h4>
+          <p id="modal-sso">SSO Status</p>
+        </div>
+        <div class="modal-info-item">
+          <h4>RBAC Controls</h4>
+          <p id="modal-rbac">RBAC Status</p>
+        </div>
+        <div class="modal-info-item">
+          <h4>Audit Log Capabilities</h4>
+          <p id="modal-audit">Audit Status</p>
+        </div>
+        <div class="modal-info-item">
+          <h4>Residency & Data Retention</h4>
+          <p id="modal-residency">Residency Status</p>
+        </div>
+        <div class="modal-info-item" style="grid-column: 1 / -1;">
+          <h4>Cryptographic Encryption</h4>
+          <p id="modal-encryption">Encryption Status</p>
+        </div>
+      </div>
+
+      <div class="modal-verdict-box">
+        <h4><i class="fas fa-gavel"></i> Researcher's Honest Verdict</h4>
+        <p id="modal-verdict">Verdict content...</p>
+      </div>
+      
+      <div style="margin-top: 2rem; text-align: right;">
+        <a id="modal-url" href="#" target="_blank" class="bucket-btn" style="display: inline-block; width: auto; padding: 0.85rem 2rem;">Visit Site & Documentation</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Selfsim SaaS Compliance & Data Sovereignty Reference Architecture.</p>
+      <p>Built with absolute data sovereignty in mind. Expose through Tailscale or secure paths using private infrastructure.</p>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
